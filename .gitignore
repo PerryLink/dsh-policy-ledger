@@ -9,3 +9,4 @@ evidence/raw/
 
 # quickstart sample must ship with the package
 !samples/quickstart/input/*.tgz
+.tmp/
