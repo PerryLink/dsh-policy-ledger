@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-policy-ledger-hero-en-dark.webp">
-  <img src="docs/assets/dsh-policy-ledger-hero-en-light.webp" width="100%" alt="Imagen de dsh-policy-ledger: un libro de revisión de instalación; la hoja izquierda registra el paquete sintético @synthetic/widget@1.0.0 (bundle patch +1, binary +1, saldo 2 → sello R2); la hoja derecha registra el diagnóstico del log (etapa link, E_TRUST_LINK_EACCES, confidence 0.90, tres acciones); el pie muestra assert ok 3/3 y risk_matrix 1 paquete, valores reales del quickstart">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-hero-en-light.webp" width="100%" alt="Imagen de dsh-policy-ledger: un libro de revisión de instalación; la hoja izquierda registra el paquete sintético @synthetic/widget@1.0.0 (bundle patch +1, binary +1, saldo 2 → sello R2); la hoja derecha registra el diagnóstico del log (etapa link, E_TRUST_LINK_EACCES, confidence 0.90, tres acciones); el pie muestra assert ok 3/3 y risk_matrix 1 paquete, valores reales del quickstart">
 </picture>
 
 # dsh-policy-ledger
@@ -42,8 +42,8 @@ dsh plugin --profile <profile> add dsh-policy-ledger
 `dsh-policy-ledger` hace una revisión de solo lectura antes de instalar un paquete DSH de terceros: extrae lo que declara el `.tgz` npm local (herramientas, bundle/client/bin/skill, scripts de build, hosts de salida, referencias a credenciales) y lo convierte en un nivel de riesgo R0–R3 con reglas fijas. Cuando una instalación falla, clasifica el log en una de las etapas `resolve` / `fetch` / `extract` / `link` / `build` / `activate`, y devuelve la causa raíz y tres acciones siguientes. La entrada y la salida se quedan en tu máquina: sin llamadas al modelo, sin red por defecto, el tarball original no se modifica y no se ejecuta código del paquete. Responde «qué está instalado, qué contiene el tarball, por qué falló la instalación», no a comprobaciones de estructura de paquete, cableado de Cordis o sandbox smoke: eso corresponde al archivado `dsh-plugin-doctor`; usa ambos cuando necesites las dos respuestas.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-policy-ledger-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-policy-ledger-flow-v5-light.svg" width="100%" alt="Estructura de dsh-policy-ledger: la página izquierda es el libro del tarball (pkg.tgz → análisis gzip/tar en memoria → extracción de la superficie declarada → escala fija R0–R3 → snapshots); la página derecha es el libro del log (install.log → resolve/fetch/extract/link/build/activate/unknown → incidents); ambas vierten en el estante compartido trust, que alimenta la conciliación assert/diff y el ZIP redactado de install_bundle (escritura local R1)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-flow-v5-light.svg" width="100%" alt="Estructura de dsh-policy-ledger: la página izquierda es el libro del tarball (pkg.tgz → análisis gzip/tar en memoria → extracción de la superficie declarada → escala fija R0–R3 → snapshots); la página derecha es el libro del log (install.log → resolve/fetch/extract/link/build/activate/unknown → incidents); ambas vierten en el estante compartido trust, que alimenta la conciliación assert/diff y el ZIP redactado de install_bundle (escritura local R1)">
 </picture>
 
 *Figura: ambos libros comparten el dominio de almacenamiento trust; R0–R3 solo puntúa la superficie declarada, no es una certificación de seguridad.*
@@ -151,11 +151,11 @@ diagnosis: E_TRUST_LINK_EACCES (stage link, confidence 0.9)
 risk matrix: 1 package, highest R2, 1 to review
 ```
 
-![Salida real del quickstart de dsh-policy-ledger](docs/assets/quickstart.png)
+![Salida real del quickstart de dsh-policy-ledger](https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/quickstart.png)
 
 *Tarball sintético → patrón de oro `samples/quickstart/expected/result.json`; comando y hashes en `screenshots.json`.*
 
-![Salida real del quickstart de dsh-policy-ledger](docs/assets/dsh-policy-ledger-demo.gif)
+![Salida real del quickstart de dsh-policy-ledger](https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 
