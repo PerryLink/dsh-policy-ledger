@@ -157,7 +157,7 @@ risk matrix: 1 package, highest R2, 1 to review
 
 ![dsh-policy-ledger quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 स्वीकृति: `node scripts/acceptance.mjs` 3 सिंथेटिक tarball (safe / medium / risky) और 5 इंस्टॉल लॉग बनाता है; [`ACCEPTANCE.csv`](ACCEPTANCE.csv) 7 सार्वजनिक जाँचें दर्ज करता है, `PS1-QS01` (quickstart स्वर्ण-मानक पुनरावृत्ति, `counted=true`) को छोड़कर सभी `counted=false`। कवरेज: क्षमता स्नैपशॉट 3/3, diff कैप्चर 1/1, इंस्टॉल लॉग निदान 5/5, incident बंडल 1/1, साथ ही जोखिम कारक और मैट्रिक्स की R3 पंक्तियाँ।
 

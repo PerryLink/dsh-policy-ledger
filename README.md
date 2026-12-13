@@ -7,7 +7,7 @@
 
 # dsh-policy-ledger
 
-当前版本 `0.3.6`。
+当前版本 `0.3.7`。
 
 **在安装第三方 DSH 包之前，先看清它声明了什么能力、风险几级、装失败卡在哪一步——只读，不动你的环境。**
 
@@ -159,7 +159,7 @@ risk matrix: 1 package, highest R2, 1 to review
 
 ![dsh-policy-ledger quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 验收：`node scripts/acceptance.mjs` 生成 3 个合成 tarball（safe / medium / risky）与 5 条安装日志；[`ACCEPTANCE.csv`](ACCEPTANCE.csv) 记录 7 行公开检查，除 `PS1-QS01`（quickstart 金标复现，`counted=true`）外全部 `counted=false`。覆盖能力快照 3/3、diff 捕获 1/1、安装日志归因 5/5、证据包 1/1，以及风险因子与风险矩阵的 R3 行。
 

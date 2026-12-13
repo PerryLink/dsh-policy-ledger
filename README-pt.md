@@ -135,7 +135,7 @@ Copie este prompt tal como está (o prompt de demonstração do `package.json`):
 帮我用自带样例做一次安装体检：这个包有什么能力、风险几级、装失败的那行日志是什么原因？
 ```
 
-Ou rode você mesmo (execução real; a captura vem deste comando):
+Ou rode você mesmo (mockup ilustrativo (saída real renderizada); a captura vem deste comando):
 
 ```sh
 node samples/quickstart/run.mjs
@@ -157,7 +157,7 @@ risk matrix: 1 package, highest R2, 1 to review
 
 ![Saída real do quickstart do dsh-policy-ledger](https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 Aceitação: `node scripts/acceptance.mjs` gera 3 tarballs sintéticos (safe / medium / risky) e 5 logs de instalação; [`ACCEPTANCE.csv`](ACCEPTANCE.csv) registra 7 verificações públicas, todas `counted=false` exceto `PS1-QS01` (repetição do padrão ouro do quickstart, `counted=true`). Cobertura: snapshot de capacidades 3/3, captura de diff 1/1, diagnóstico de log 5/5, pacote de incidente 1/1, além das linhas R3 de fatores e matriz de risco.
 

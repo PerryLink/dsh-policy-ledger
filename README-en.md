@@ -7,7 +7,7 @@
 
 # dsh-policy-ledger
 
-Current version `0.3.6`.
+Current version `0.3.7`.
 
 **Before you install a third-party DSH package, see what capabilities it declares, how risky it is, and why an install failed — read-only, and nothing in your environment changes.**
 
@@ -137,7 +137,7 @@ Copy this prompt verbatim (the demo prompt from `package.json`):
 帮我用自带样例做一次安装体检：这个包有什么能力、风险几级、装失败的那行日志是什么原因？
 ```
 
-Or run it yourself (a real run; the screenshot comes from this command):
+Or run it yourself (the screenshot is an illustrative mockup rendered from this command's output, not a real screenshot):
 
 ```sh
 node samples/quickstart/run.mjs
@@ -159,7 +159,7 @@ risk matrix: 1 package, highest R2, 1 to review
 
 ![Real dsh-policy-ledger quickstart output](https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 Acceptance: `node scripts/acceptance.mjs` generates 3 synthetic tarballs (safe / medium / risky) and 5 install logs; [`ACCEPTANCE.csv`](ACCEPTANCE.csv) records 7 public checks, all `counted=false` except `PS1-QS01` (the quickstart golden replay, `counted=true`). Coverage: capability snapshot 3/3, diff capture 1/1, install-log diagnosis 5/5, incident bundle 1/1, plus the R3 rows for risk factors and the risk matrix.
 
