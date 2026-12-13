@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-hero-en-light.webp" width="100%" alt="dsh-policy-ledger hero: one install checkup ledger — the left leaf books the synthetic @synthetic/widget@1.0.0 capabilities (bundle patch +1, binary +1, balance 2 → R2 seal); the right leaf books the install-log diagnosis (stage link, E_TRUST_LINK_EACCES, confidence 0.90, three actions); the footer shows assert ok 3/3 and risk_matrix 1 package, all real quickstart values">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png" width="100%" alt="dsh-policy-ledger real tool-result card: the install_diagnose call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>install_diagnose</code> tool result — the real log text of <code>samples/quickstart/input/install.log</code> as input and the tool's genuine attribution as output (<code>diagnose E_TRUST_LINK_EACCES stage=link confidence=0.9</code>); the same turn also made real <code>trust_capability_snapshot</code> (@synthetic/widget@1.0.0, risk R2, 3 declared capabilities) and <code>trust_assert_tarball</code> (snapshot recheck ok, 3 rows) calls. The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-policy-ledger
 
-Current version `0.3.8`.
+Current version `0.3.9`.
 
 **Before you install a third-party DSH package, see what capabilities it declares, how risky it is, and why an install failed — read-only, and nothing in your environment changes.**
 
@@ -301,6 +300,8 @@ dsh-policy-ledger doctor <package.tgz> --json            # CLI capability snapsh
 | `samples/quickstart/` | Synthetic tarball + install log + golden file |
 | `scripts/` | Acceptance, pack checks, asset generation |
 | `evidence/` | Per-run `result.json` evidence (local only, not published) |
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 TypeScript sources live in `src/`; build output lands in `lib/`. The hero and structure diagram are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python 3 + Pillow for the hero WebP; the SVG diagram is written by hand; outputs `docs/assets/dsh-policy-ledger-hero-{zh,en}-{light,dark}.webp` and `dsh-policy-ledger-flow-v5-{light,dark}.svg`) and are safe to re-run.
 

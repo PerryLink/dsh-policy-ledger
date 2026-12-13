@@ -1,0 +1,59 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-policy-ledger",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs",
+    "$ pnpm test"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs",
+    "pnpm test"
+  ],
+  "renderer": "scripts/gen-readme-assets.py + fixtures-p/scripts/capture-real-v4.mjs",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:24:47.937Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-policy-ledger-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-p/toolview-policy-ledger-20261213/session.v4.jsonl",
+      "tool": "install_diagnose",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-p/spec-dsh-policy-ledger.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-p/scripts/capture-real-v4.mjs <token-url-file> toolview-policy-ledger-20261213 install_diagnose docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"install_diagnose\"]",
+        "card_state_ok": "[data-tool=\"install_diagnose\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"install_diagnose\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 3 real tool calls (trust_capability_snapshot → trust_assert_tarball → install_diagnose); the capture expands the single [data-tool=\"install_diagnose\"] card",
+        "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+        "card innerText contains \"install_diagnose\", the real install.log text (\"npm error code EACCES\", \"@synthetic/widget\")",
+        "output section is the tool's real render() text: \"diagnose E_TRUST_LINK_EACCES stage=link confidence=0.9\"",
+        "the same fixture session contains the real outputs \"risk=R2 caps=3\" and \"assert <snapshot_id>: ok (3 rows)\"",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "2ce82389787c79923865fa77c7ac0f4bd2b83c35ebd40864a7c98aa5fc38c06b",
+      "image_bytes": 120588,
+      "alt": "dsh-policy-ledger real tool-result card: the install_diagnose call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the install_diagnose tool result from a fixture session built with the plugin's real outputs — trust_capability_snapshot on samples/quickstart/input/synthetic-widget-1.0.0.tgz (@synthetic/widget@1.0.0, risk R2, 3 declared capabilities), trust_assert_tarball (tarball recheck ok, 3 rows) and install_diagnose on the shipped install.log (E_TRUST_LINK_EACCES, stage=link, confidence=0.90). Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png"
+}

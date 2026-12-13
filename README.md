@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-hero-zh-light.webp" width="100%" alt="dsh-policy-ledger 配图：一张安装体检账——左页登记合成包 @synthetic/widget@1.0.0 的声明能力（bundle patch +1、binary +1，余额 2 → R2 印章）；右页登记安装日志归因（stage link、E_TRUST_LINK_EACCES、confidence 0.90、actions 3）；底部为 assert ok 3/3 与 risk_matrix 1 个包，均为 quickstart 合成样例实测值">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png" width="100%" alt="dsh-policy-ledger 真实工具结果卡片：DeepSeek Harness Web UI 中 install_diagnose 工具调用展开后的输入参数与真实输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>install_diagnose</code> 工具结果的真实渲染——输入是 <code>samples/quickstart/input/install.log</code> 的真实日志文本，输出是工具真实返回的归因（<code>diagnose E_TRUST_LINK_EACCES stage=link confidence=0.9</code>）；同一轮里还真实调用了 <code>trust_capability_snapshot</code>（合成包 @synthetic/widget@1.0.0，风险 R2、3 项声明能力）与 <code>trust_assert_tarball</code>（快照复核 ok，3 行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-policy-ledger
 
-当前版本 `0.3.8`。
+当前版本 `0.3.9`。
 
 **在安装第三方 DSH 包之前，先看清它声明了什么能力、风险几级、装失败卡在哪一步——只读，不动你的环境。**
 
@@ -301,6 +300,8 @@ dsh-policy-ledger doctor <package.tgz> --json            # CLI 直跑能力快�
 | `samples/quickstart/` | 合成 tarball + 安装日志 + 金标 |
 | `scripts/` | 验收、打包检查、配图生成 |
 | `evidence/` | 每次验收运行的 `result.json`（本地证据，不随包发布） |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 TypeScript 源码在 `src/`，构建产物在 `lib/`。hero 与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python 3 + Pillow 渲染 hero WebP，SVG 结构图直接手写；输出 `docs/assets/dsh-policy-ledger-hero-{zh,en}-{light,dark}.webp` 与 `dsh-policy-ledger-flow-v5-{light,dark}.svg`），可重复执行。
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-hero-en-light.webp" width="100%" alt="dsh-policy-ledger चित्र: एक इंस्टॉल जाँच बही — बाईं पत्ती सिंथेटिक @synthetic/widget@1.0.0 की घोषित क्षमताएँ दर्ज करती है (bundle patch +1, binary +1, शेष 2 → R2 मुहर); दाईं पत्ती इंस्टॉल लॉग का निदान दर्ज करती है (stage link, E_TRUST_LINK_EACCES, confidence 0.90, तीन actions); नीचे assert ok 3/3 और risk_matrix 1 पैकेज — quickstart के वास्तविक मान">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png" width="100%" alt="dsh-policy-ledger का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में install_diagnose कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>install_diagnose</code> टूल-परिणाम का Web UI रेंडर — इनपुट में <code>samples/quickstart/input/install.log</code> का वास्तविक लॉग टेक्स्ट और आउटपुट में टूल का वास्तविक एट्रिब्यूशन (<code>diagnose E_TRUST_LINK_EACCES stage=link confidence=0.9</code>); उसी टर्न में <code>trust_capability_snapshot</code> (@synthetic/widget@1.0.0, जोखिम R2, 3 घोषित क्षमताएँ) और <code>trust_assert_tarball</code> (स्नैपशॉट पुनःजाँच ok, 3 पंक्तियाँ) की वास्तविक कॉलें भी हुईं। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-policy-ledger
 
-वर्तमान संस्करण `0.3.8`।
+वर्तमान संस्करण `0.3.9`।
 
 **किसी तृतीय-पक्ष DSH पैकेज को इंस्टॉल करने से पहले देखें कि वह कौन-सी क्षमताएँ घोषित करता है, जोखिम कितना है और इंस्टॉल क्यों विफल हुआ — केवल-पठन, आपके परिवेश में कुछ नहीं बदलता।**
 
@@ -301,6 +300,8 @@ dsh-policy-ledger doctor <package.tgz> --json            # CLI क्षमत�
 | `samples/quickstart/` | सिंथेटिक tarball + इंस्टॉल लॉग + स्वर्ण मानक |
 | `scripts/` | स्वीकृति, पैक जाँच, asset जनरेशन |
 | `evidence/` | प्रत्येक स्वीकृति रन का `result.json` (स्थानीय, प्रकाशित नहीं) |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 TypeScript स्रोत `src/` में हैं और बिल्ड आउटपुट `lib/` में। hero और संरचना आरेख [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनते हैं (hero WebP के लिए Python 3 + Pillow; SVG आरेख सीधे हाथ से लिखा जाता है; आउटपुट `docs/assets/dsh-policy-ledger-hero-{zh,en}-{light,dark}.webp` और `dsh-policy-ledger-flow-v5-{light,dark}.svg`) और सुरक्षित रूप से दोबारा चलाए जा सकते हैं।
 

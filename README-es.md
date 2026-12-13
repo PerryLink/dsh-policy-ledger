@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-hero-en-light.webp" width="100%" alt="Imagen de dsh-policy-ledger: un libro de revisión de instalación; la hoja izquierda registra el paquete sintético @synthetic/widget@1.0.0 (bundle patch +1, binary +1, saldo 2 → sello R2); la hoja derecha registra el diagnóstico del log (etapa link, E_TRUST_LINK_EACCES, confidence 0.90, tres acciones); el pie muestra assert ok 3/3 y risk_matrix 1 paquete, valores reales del quickstart">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-ledger/main/docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-policy-ledger: la llamada install_diagnose expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>install_diagnose</code> — el texto real del registro <code>samples/quickstart/input/install.log</code> como entrada y la atribución real de la herramienta como salida (<code>diagnose E_TRUST_LINK_EACCES stage=link confidence=0.9</code>); en el mismo turno también hubo llamadas reales a <code>trust_capability_snapshot</code> (@synthetic/widget@1.0.0, riesgo R2, 3 capacidades declaradas) y <code>trust_assert_tarball</code> (revisión del snapshot ok, 3 filas). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-policy-ledger
 
-Versión actual `0.3.8`。
+Versión actual `0.3.9`。
 
 **Antes de instalar un paquete DSH de terceros, mira qué capacidades declara, qué nivel de riesgo tiene y por qué falló la instalación: solo lectura y sin tocar tu entorno.**
 
@@ -301,6 +300,8 @@ dsh-policy-ledger doctor <package.tgz> --json            # instantánea de capac
 | `samples/quickstart/` | Tarball sintético + log de instalación + patrón de oro |
 | `scripts/` | Aceptación, comprobaciones de empaquetado, generación de recursos |
 | `evidence/` | `result.json` de cada ejecución de aceptación (local, no se publica) |
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Los fuentes TypeScript están en `src/` y el build en `lib/`. El hero y el diagrama de estructura los genera programáticamente [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python 3 + Pillow para el hero WebP; el SVG se escribe a mano; salidas `docs/assets/dsh-policy-ledger-hero-{zh,en}-{light,dark}.webp` y `dsh-policy-ledger-flow-v5-{light,dark}.svg`) y se pueden reejecutar sin riesgo.
 

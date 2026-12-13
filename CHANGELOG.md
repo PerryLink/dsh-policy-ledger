@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `trust_capability_snapshot` / `trust_assert_tarball` / `install_diagnose` output on the shipped synthetic tarball and install log (@synthetic/widget@1.0.0, risk R2, 3 declared capabilities; tarball vs snapshot recheck ok, 3 rows; E_TRUST_LINK_EACCES, stage=link, confidence=0.90). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.3.9. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.3.8] - 2026-12-13
 
 ### Fixed
