@@ -4,6 +4,10 @@
 
 ## [0.3.8] - 2026-12-13
 
+### Fixed
+
+- Docs: sync the five-language README version lines with `package.json` (0.3.8); the Spanish, Portuguese and Hindi translations had no version line and zh/en still said 0.3.7.
+
 ### Changed
 
 - Docs structure: added the canonical PerryLink family table where missing, made relative image URLs absolute (raw.githubusercontent.com), and added a compatibility section where absent. No code/API change.
