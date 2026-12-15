@@ -6,7 +6,7 @@
 
 # dsh-policy-ledger
 
-Current version `0.3.9`.
+Current version `0.3.10`.
 
 **Before you install a third-party DSH package, see what capabilities it declares, how risky it is, and why an install failed — read-only, and nothing in your environment changes.**
 

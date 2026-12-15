@@ -6,7 +6,7 @@
 
 # dsh-policy-ledger
 
-Versión actual `0.3.9`。
+Versión actual `0.3.10`。
 
 **Antes de instalar un paquete DSH de terceros, mira qué capacidades declara, qué nivel de riesgo tiene y por qué falló la instalación: solo lectura y sin tocar tu entorno.**
 
