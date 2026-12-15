@@ -20,6 +20,7 @@
     "ok": true,
     "rows": [
       "package:pass",
+      "integrity:pass",
       "risk:pass",
       "caps:pass"
     ]

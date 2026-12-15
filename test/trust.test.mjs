@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
+import { strFromU8, unzipSync } from 'fflate'
 import { createTools } from '../lib/plugin/tools.js'
 import { inspectPackageTarball } from '../lib/adapters/tarball.js'
 
@@ -76,6 +77,56 @@ test('snapshot -> diff -> assert -> diagnose -> bundle -> probe', async () => {
     const probe = await byName['install_probe'].execute({ network: false }, exec)
     assert.equal(probe.node, process.version)
     assert.equal(probe.perm, 'ok')
+    assert.equal(Object.hasOwn(probe, 'registry_rtt_ms'), false, 'an unavailable RTT must be omitted, not undefined')
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('bundle redacts credentials in both log.redacted.txt and incident.json and counts hits', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'dsh-trust-test-'))
+  try {
+    const tools = createTools({ snapshots: new FakeTable(), incidents: new FakeTable(), baseDir: path.join(dir, 'store'), inputRoots: [dir] })
+    const byName = Object.fromEntries(tools.map((tool) => [tool.name, tool]))
+    const exec = { callId: 'redact-call' }
+    const log = 'npm error code EACCES\nnpm error password=hunter2 Authorization: Bearer abcdefghijklmnop https://user:pass@example.com/x\n'
+    const diagnosed = await byName['install_diagnose'].execute({ log_text: log }, exec)
+    const bundle = await byName['install_bundle'].execute({ incident_id: diagnosed.incident_id }, exec)
+    assert.ok(bundle.redaction_hits >= 3, `expected replacement count, got ${bundle.redaction_hits}`)
+    const zip = unzipSync(await readFile(bundle.path))
+    const incident = strFromU8(zip['incident.json'])
+    const logText = strFromU8(zip['log.redacted.txt'])
+    for (const text of [incident, logText]) {
+      assert.equal(text.includes('hunter2'), false)
+      assert.equal(text.includes('abcdefghijklmnop'), false)
+      assert.equal(text.includes('user:pass'), false)
+      assert.ok(text.includes('<redacted>'))
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('tarball assertion catches same-version repacks and capability detail changes', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'dsh-trust-test-'))
+  try {
+    const pkg = { name: '@synthetic/same', version: '1.0.0', dsh: { bundle: { patch: './cordis.patch.yml' } }, scripts: { postinstall: 'node build.js' } }
+    const original = await makeTgz(dir, 'same-a', pkg, 'export const x = 1\n')
+    const repacked = await makeTgz(dir, 'same-b', pkg, 'export const x = 2\n')
+    const detailChanged = await makeTgz(dir, 'same-c', { ...pkg, scripts: { postinstall: 'node other.js' } }, 'export const x = 1\n')
+    const tools = createTools({ snapshots: new FakeTable(), incidents: new FakeTable(), baseDir: path.join(dir, 'store'), inputRoots: [dir] })
+    const byName = Object.fromEntries(tools.map((tool) => [tool.name, tool]))
+    const exec = { callId: 'assert-call' }
+    const snapshot = await byName['trust_capability_snapshot'].execute({ tarball_path: original }, exec)
+    assert.equal(snapshot.integrity, inspectPackageTarball(await readFile(original), 'original').integrity)
+    const same = await byName['trust_assert_tarball'].execute({ snapshot_id: snapshot.snapshot_id, tarball_path: original }, exec)
+    assert.equal(same.ok, true)
+    const changedCode = await byName['trust_assert_tarball'].execute({ snapshot_id: snapshot.snapshot_id, tarball_path: repacked }, exec)
+    assert.equal(changedCode.ok, false)
+    assert.ok(changedCode.rows.some((row) => row.exporter === 'integrity' && row.state === 'changed'))
+    const changedDetail = await byName['trust_assert_tarball'].execute({ snapshot_id: snapshot.snapshot_id, tarball_path: detailChanged }, exec)
+    assert.equal(changedDetail.ok, false)
+    assert.ok(changedDetail.rows.some((row) => row.exporter === 'build-script:postinstall' && row.state === 'changed'))
   } finally {
     await rm(dir, { recursive: true, force: true })
   }

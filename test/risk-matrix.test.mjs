@@ -24,6 +24,12 @@ test('empty input has no highest level', () => {
   assert.deepEqual(m.attention, [])
 })
 
+test('empty risk-matrix tool result omits highest so the host lossless-JSON check accepts it', async () => {
+  const r = await tools['trust_risk_matrix'].execute({ rows: [] }, exec)
+  assert.deepEqual(r, { total: 0, attention: [], by_risk: { R0: 0, R1: 0, R2: 0, R3: 0 } })
+  assert.equal(Object.hasOwn(r, 'highest'), false)
+})
+
 test('R2 and R3 rows are both listed for review, sorted by name', () => {
   const m = riskMatrix([{ name: 'z', risk: 'R2' }, { name: 'a', risk: 'R3' }, { name: 'm', risk: 'R1' }])
   assert.deepEqual(m.attention, ['a', 'z'])

@@ -193,7 +193,7 @@ Este plugin não tem chaves de configuração Schemastery: o `cordis.patch.yml` 
 <details>
 <summary>A instalação falha — e agora?</summary>
 
-Verifique se o DSH é `>=0.2.1-rc.3 <0.4.0` e o Node `>=24.9 <25`, e tente de novo com um `DSH_HOME` novo; os passos completos estão em [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
+Verifique se o DSH é `>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-rc.3 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0` e o Node `>=24.9 <25`, e tente de novo com um `DSH_HOME` novo; os passos completos estão em [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 
 </details>
 
@@ -265,7 +265,7 @@ Os limites são 8 MiB por `.tgz`, 32 MiB descomprimido e 5000 entradas tar; ao u
 
 | Superfície | Status |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-rc.3 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0` |
 | Node | `>=24.9.0 <25` |
 | Plataformas | Onde o DSH rodar; apenas arquivos locais |
 | Dados | Sem rede, sem chamada a modelo e sem upload por padrão; apenas `install_probe` com `network: true` faz ping no registry |

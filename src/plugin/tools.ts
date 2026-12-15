@@ -36,6 +36,29 @@ function actorOf(exec: unknown): string {
   const value = exec as { agent?: { id?: string }; actor?: string }
   return value?.agent?.id ?? value?.actor ?? 'agent'
 }
+
+/**
+ * Redact credential-shaped values from one text and count every replacement.
+ * Used for both the redacted log file and every string embedded in incident.json
+ * so the two exported copies cannot disagree about what was redacted.
+ */
+function redactSecrets(input: string): { text: string; hits: number } {
+  let hits = 0
+  let out = input
+  out = out.replace(/\b(token|secret|password|api[_-]?key)\s*[:=]\s*\S+/gi, (_match, key: string) => {
+    hits += 1
+    return `${key}=<redacted>`
+  })
+  out = out.replace(/\bBearer\s+[A-Za-z0-9._~+/=-]{8,}/gi, () => {
+    hits += 1
+    return 'Bearer <redacted>'
+  })
+  out = out.replace(/(\b[a-z][a-z0-9+.-]*:\/\/)[^/@\s:]+(?::[^/@\s]*)?@/gi, (_match, scheme: string) => {
+    hits += 1
+    return `${scheme}***@`
+  })
+  return { text: out, hits }
+}
 async function resolveAllowedPath(inputPath: string, roots: string[]): Promise<string> {
   let resolved: string
   try {
@@ -193,12 +216,27 @@ export function createTools(deps: ToolDeps) {
       const resolved = await resolveAllowedPath(args.tarball_path, deps.inputRoots)
       const current = inspectPackageTarball(await readTarball(resolved), record.spec)
       const key = (cap: { kind: string; name: string }) => `${cap.kind}:${cap.name}`
-      const oldKeys = new Set(record.caps.map(key))
-      const newKeys = new Set(current.caps.map(key))
+      const oldByKey = new Map(record.caps.map(cap => [key(cap), cap]))
+      const newByKey = new Map(current.caps.map(cap => [key(cap), cap]))
+      const oldKeys = new Set(oldByKey.keys())
+      const newKeys = new Set(newByKey.keys())
+      const changedCaps = [...oldByKey.entries()]
+        .filter(([capKey, cap]) => {
+          const next = newByKey.get(capKey)
+          return next !== undefined && (next.detail ?? '') !== (cap.detail ?? '')
+        })
+        .map(([capKey, cap]) => ({
+          exporter: capKey,
+          expected: cap.detail ?? '',
+          actual: newByKey.get(capKey)?.detail ?? '',
+          state: 'changed',
+        }))
       const rows = [
         { exporter: 'package', expected: `${record.name}@${record.version}`, actual: `${current.name}@${current.version}`, state: record.name === current.name && record.version === current.version ? 'pass' : 'changed' },
+        { exporter: 'integrity', expected: record.integrity, actual: current.integrity, state: record.integrity === current.integrity ? 'pass' : 'changed' },
         { exporter: 'risk', expected: record.risk, actual: current.risk, state: record.risk === current.risk ? 'pass' : 'changed' },
         { exporter: 'caps', expected: String(record.caps.length), actual: String(current.caps.length), state: record.caps.length === current.caps.length ? 'pass' : 'changed' },
+        ...changedCaps,
         ...record.caps.filter((cap) => !newKeys.has(key(cap))).map((cap) => ({ exporter: `${cap.kind}:${cap.name}`, expected: 'present', actual: 'missing', state: 'missing' })),
         ...current.caps.filter((cap) => !oldKeys.has(key(cap))).map((cap) => ({ exporter: `${cap.kind}:${cap.name}`, expected: 'absent', actual: 'present', state: 'extra' })),
       ]
@@ -281,8 +319,16 @@ export function createTools(deps: ToolDeps) {
       }
       const ua = process.env.npm_config_user_agent ?? ''
       const pnpm = /pnpm\/([^\s]+)/.exec(ua)?.[1] ?? 'unknown'
-      const proxy = process.env.HTTPS_PROXY ?? process.env.https_proxy ?? process.env.HTTP_PROXY ?? process.env.http_proxy ?? ''
-      return { disk_free_bytes: diskFree, perm, proxy, registry_rtt_ms: rtt, clock_skew_ms: 0, node: process.version, pnpm }
+      const proxy = redactSecrets(process.env.HTTPS_PROXY ?? process.env.https_proxy ?? process.env.HTTP_PROXY ?? process.env.http_proxy ?? '').text
+      return {
+        disk_free_bytes: diskFree,
+        perm,
+        proxy,
+        ...(rtt === undefined ? {} : { registry_rtt_ms: rtt }),
+        clock_skew_ms: 0,
+        node: process.version,
+        pnpm,
+      }
     },
   })
 
@@ -305,10 +351,16 @@ export function createTools(deps: ToolDeps) {
     async execute(args) {
       const incident = deps.incidents.get(args.incident_id)
       if (!incident) throw new TrustError('E_TRUST_BUNDLE_FAILED', `unknown incident: ${args.incident_id}`)
-      const raw = incident.evidence_lines.join('\n')
-      const redacted = raw.replace(/(token|secret|password|api[_-]?key)\s*[:=]\s*\S+/gi, '$1=<redacted>')
-      const hits = raw === redacted ? 0 : 1
-      const payload = { incident, probe: { node: process.version, platform: process.platform }, note: 'evidence, not certification' }
+      const redactedLines = incident.evidence_lines.map(line => redactSecrets(line))
+      const hits = redactedLines.reduce((total, line) => total + line.hits, 0)
+      const redacted = redactedLines.map(line => line.text).join('\n')
+      const redactedIncident: IncidentRecord = {
+        ...incident,
+        root_cause: redactSecrets(incident.root_cause).text,
+        actions: incident.actions.map(action => redactSecrets(action).text),
+        evidence_lines: redactedLines.map(line => line.text),
+      }
+      const payload = { incident: redactedIncident, probe: { node: process.version, platform: process.platform }, note: 'evidence, not certification' }
       const files: Record<string, Uint8Array> = {
         'incident.json': new TextEncoder().encode(JSON.stringify(payload, null, 2)),
         'log.redacted.txt': new TextEncoder().encode(redacted),
@@ -339,7 +391,15 @@ export function createTools(deps: ToolDeps) {
     description: 'Fleet-level risk view over named snapshots: counts per R0-R3, the highest level and the R2/R3 names to review. Read-only.',
     parameters: { rows: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: { name: { type: 'string', required: true }, risk: { type: 'string', required: true } } } } },
     output: { schema: { type: 'object', additionalProperties: false, properties: { total: { type: 'number', required: true }, highest: { type: 'string' }, attention: { type: 'array', required: true, items: { type: 'string' } }, by_risk: { type: 'json', required: true } } }, render: (_a, v) => text(`risk matrix ${v.total} rows, highest ${v.highest ?? 'n/a'}`) },
-    async execute(args) { const m = riskMatrix(args.rows as any); return { total: m.total, highest: m.highest ?? undefined, attention: m.attention, by_risk: m.by_risk as any } },
+    async execute(args) {
+      const m = riskMatrix(args.rows as any)
+      return {
+        total: m.total,
+        ...(m.highest === null ? {} : { highest: m.highest }),
+        attention: m.attention,
+        by_risk: m.by_risk as any,
+      }
+    },
   })
   return [snapshot, diff, assert, legacyAssert, diagnose, probe, bundle, riskReport, riskMatrixTool]
 }
