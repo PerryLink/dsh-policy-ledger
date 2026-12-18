@@ -6,13 +6,13 @@
 
 # dsh-policy-ledger
 
-Versão atual `0.3.10`。
+Versão atual `0.3.11`。
 
 **Antes de instalar um pacote DSH de terceiros, veja quais capacidades ele declara, qual é o nível de risco e por que a instalação falhou — somente leitura e sem tocar no seu ambiente.**
 
 Um doutor de instalação somente leitura para o DeepSeek Harness: extrai as capacidades declaradas e o risco R0–R3 de um tarball npm local, confere o tarball contra um snapshot guardado linha a linha e classifica um log de instalação em estágio, causa raiz e três próximas ações.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 

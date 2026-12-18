@@ -6,13 +6,13 @@
 
 # dsh-policy-ledger
 
-当前版本 `0.3.10`。
+当前版本 `0.3.11`。
 
 **在安装第三方 DSH 包之前，先看清它声明了什么能力、风险几级、装失败卡在哪一步——只读，不动你的环境。**
 
 面向 DeepSeek Harness 的只读安装体检插件：本地 npm tarball 抽能力与 R0–R3 风险，逐条断言 tarball 与快照是否一致，并把安装日志归因到阶段、根因和三条下一步动作。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
