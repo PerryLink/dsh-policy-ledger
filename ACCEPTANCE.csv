@@ -1,8 +1,8 @@
 req_id,metric,threshold,actual,script,evidence_sha256,pass,source,counted
-SKU-03-A01,能力快照抽取（3 包）,3/3,3,scripts/acceptance.mjs,3d6a8f0ad0c2be12e2ea8b8a523aebbe4b7219675c616bffea13c2f6d4fbe1be,true,public/synthetic,false
-SKU-03-A02,扩权 diff 捕获（1 对）,1/1,1,scripts/acceptance.mjs,3d6a8f0ad0c2be12e2ea8b8a523aebbe4b7219675c616bffea13c2f6d4fbe1be,true,public/synthetic,false
-SKU-03-A03,安装日志归因（5 条）,5/5,5,scripts/acceptance.mjs,3d6a8f0ad0c2be12e2ea8b8a523aebbe4b7219675c616bffea13c2f6d4fbe1be,true,public/synthetic,false
-SKU-03-A04,证据包生成（1 份）,1/1,1,scripts/acceptance.mjs,3d6a8f0ad0c2be12e2ea8b8a523aebbe4b7219675c616bffea13c2f6d4fbe1be,true,public/synthetic,false
-SKU-03-A05,风险因子拆分（构包+出网+凭据）,R3,R3,scripts/acceptance.mjs,3d6a8f0ad0c2be12e2ea8b8a523aebbe4b7219675c616bffea13c2f6d4fbe1be,true,public/synthetic,false
-SKU-03-A06,风险矩阵（R0-R3 计数）,R3,R3,scripts/acceptance.mjs,3d6a8f0ad0c2be12e2ea8b8a523aebbe4b7219675c616bffea13c2f6d4fbe1be,true,public/synthetic,false
+SKU-03-A01,能力快照抽取（3 包）,3/3,3,scripts/acceptance.mjs,cb750ba32c2285b36a421c6173a8e3c6046abb0386824dedc72782c9d5e4f606,true,public/synthetic,false
+SKU-03-A02,扩权 diff 捕获（1 对）,1/1,1,scripts/acceptance.mjs,cb750ba32c2285b36a421c6173a8e3c6046abb0386824dedc72782c9d5e4f606,true,public/synthetic,false
+SKU-03-A03,安装日志归因（5 条）,5/5,5,scripts/acceptance.mjs,cb750ba32c2285b36a421c6173a8e3c6046abb0386824dedc72782c9d5e4f606,true,public/synthetic,false
+SKU-03-A04,证据包生成（1 份）,1/1,1,scripts/acceptance.mjs,cb750ba32c2285b36a421c6173a8e3c6046abb0386824dedc72782c9d5e4f606,true,public/synthetic,false
+SKU-03-A05,风险因子拆分（构包+出网+凭据）,R3,R3,scripts/acceptance.mjs,cb750ba32c2285b36a421c6173a8e3c6046abb0386824dedc72782c9d5e4f606,true,public/synthetic,false
+SKU-03-A06,风险矩阵（R0-R3 计数）,R3,R3,scripts/acceptance.mjs,cb750ba32c2285b36a421c6173a8e3c6046abb0386824dedc72782c9d5e4f606,true,public/synthetic,false
 PS1-QS01,quickstart 样例与金标一致,1/1,1,scripts/acceptance.mjs,b47756a44dede33153d5f4872022c6864e1867ac41403ba8f7924dac2650a513,true,synthetic/quickstart,true
