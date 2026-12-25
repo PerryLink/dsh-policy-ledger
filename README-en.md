@@ -9,7 +9,7 @@ English | [简体中文](README.md)
 ![dsh-policy-ledger real tool card rendered in the DeepSeek Harness Web UI](docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · In-memory parser · Read-only default
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · In-memory parser · Read-only default
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -89,7 +89,7 @@ No Schemastery config keys are required; `cordis.patch.yml` inserts a single row
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Runtime dependencies**: `fflate`, `zod`
 
