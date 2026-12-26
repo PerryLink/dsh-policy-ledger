@@ -30,6 +30,8 @@
 export DSH_HOME="$(mktemp -d)"
 dsh plugin --profile <profile> add dsh-policy-ledger
 dsh --profile <profile> --dump-config | grep dsh-policy-ledger
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-policy-ledger
 ```
 
 ## The tool cannot find an input

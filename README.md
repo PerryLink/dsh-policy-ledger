@@ -33,7 +33,10 @@ dsh plugin --profile <profile> add dsh-policy-ledger
 验证注册并运行随包合成样例（能力快照 → tarball 断言 → 风险拆分 → 日志归因 → 车队风险矩阵）：
 
 ```bash
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-policy-ledger
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-policy-ledger
 node samples/quickstart/run.mjs
 ```
 

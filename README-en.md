@@ -30,14 +30,24 @@ Install the plugin into your DeepSeek Harness profile:
 dsh plugin --profile <profile> add dsh-policy-ledger
 ```
 
+### Try this first after install
+
+> 帮我用自带样例做一次安装体检：这个包有什么能力、风险几级、装失败的那行日志是什么原因？
+
+*(Bundled sample: `samples/quickstart/input`)*
+
+
 Verify registration and run the bundled synthetic quickstart:
 
 ```bash
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-policy-ledger
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-policy-ledger
 node samples/quickstart/run.mjs
 ```
 
-Then ask your DSH agent to run a capability snapshot, tarball assertion, and install-log diagnosis on the bundled sample.
+**First-run chat prompt:** *"Run an install doctor check on the bundled sample: list declared capabilities, score its R0–R3 risk level, and diagnose the failing install log."*
 
 ## Core Capabilities
 

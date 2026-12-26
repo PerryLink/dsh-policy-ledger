@@ -1,8 +1,8 @@
 req_id,metric,threshold,actual,script,evidence_sha256,pass,source,counted
-SKU-03-A01,能力快照抽取（3 包）,3/3,3,scripts/acceptance.mjs,85daccfda6b1674e48ed0edd2cd8aeaf23f085275dcc74786f973e3c09a92e57,true,public/synthetic,false
-SKU-03-A02,扩权 diff 捕获（1 对）,1/1,1,scripts/acceptance.mjs,85daccfda6b1674e48ed0edd2cd8aeaf23f085275dcc74786f973e3c09a92e57,true,public/synthetic,false
-SKU-03-A03,安装日志归因（5 条）,5/5,5,scripts/acceptance.mjs,85daccfda6b1674e48ed0edd2cd8aeaf23f085275dcc74786f973e3c09a92e57,true,public/synthetic,false
-SKU-03-A04,证据包生成（1 份）,1/1,1,scripts/acceptance.mjs,85daccfda6b1674e48ed0edd2cd8aeaf23f085275dcc74786f973e3c09a92e57,true,public/synthetic,false
-SKU-03-A05,风险因子拆分（构包+出网+凭据）,R3,R3,scripts/acceptance.mjs,85daccfda6b1674e48ed0edd2cd8aeaf23f085275dcc74786f973e3c09a92e57,true,public/synthetic,false
-SKU-03-A06,风险矩阵（R0-R3 计数）,R3,R3,scripts/acceptance.mjs,85daccfda6b1674e48ed0edd2cd8aeaf23f085275dcc74786f973e3c09a92e57,true,public/synthetic,false
-PS1-QS01,quickstart 样例与金标一致,1/1,1,scripts/acceptance.mjs,b47756a44dede33153d5f4872022c6864e1867ac41403ba8f7924dac2650a513,true,synthetic/quickstart,true
+SKU-03-A01,能力快照抽取（3 包）,3/3,3,scripts/acceptance.mjs,8a8091f35eca8e9be1395df80a43440fd89e4fe562d417d6d1742b7ae70e5453,true,public/synthetic,false
+SKU-03-A02,扩权 diff 捕获（1 对）,1/1,1,scripts/acceptance.mjs,8a8091f35eca8e9be1395df80a43440fd89e4fe562d417d6d1742b7ae70e5453,true,public/synthetic,false
+SKU-03-A03,安装日志归因（5 条）,5/5,5,scripts/acceptance.mjs,8a8091f35eca8e9be1395df80a43440fd89e4fe562d417d6d1742b7ae70e5453,true,public/synthetic,false
+SKU-03-A04,证据包生成（1 份）,1/1,1,scripts/acceptance.mjs,8a8091f35eca8e9be1395df80a43440fd89e4fe562d417d6d1742b7ae70e5453,true,public/synthetic,false
+SKU-03-A05,风险因子拆分（构包+出网+凭据）,R3,R3,scripts/acceptance.mjs,8a8091f35eca8e9be1395df80a43440fd89e4fe562d417d6d1742b7ae70e5453,true,public/synthetic,false
+SKU-03-A06,风险矩阵（R0-R3 计数）,R3,R3,scripts/acceptance.mjs,8a8091f35eca8e9be1395df80a43440fd89e4fe562d417d6d1742b7ae70e5453,true,public/synthetic,false
+PS1-QS01,quickstart 样例与金标一致,1/1,1,scripts/acceptance.mjs,599f831260512c8637739a46118bac1e1829fd02c3d29114af10a67383bc9dda,true,synthetic/quickstart,true

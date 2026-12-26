@@ -137,7 +137,7 @@ test('path allowlist fails closed', async () => {
   try {
     const tools = createTools({ snapshots: new FakeTable(), incidents: new FakeTable(), baseDir: path.join(dir, 'store'), inputRoots: [dir] })
     const snapshot = tools.find((tool) => tool.name === 'trust_capability_snapshot')
-    await assert.rejects(() => snapshot.execute({ tarball_path: '/etc/hosts' }, { callId: 'c' }), /E_TRUST_PATH_NOT_ALLOWED/)
+    await assert.rejects(() => snapshot.execute({ tarball_path: process.platform === 'win32' ? 'C:\\Windows\\System32\\drivers\\etc\\hosts' : '/etc/hosts' }, { callId: 'c' }), /E_TRUST_PATH_NOT_ALLOWED/)
   } finally {
     await rm(dir, { recursive: true, force: true })
   }
