@@ -9,12 +9,17 @@
 ![dsh-policy-ledger 在 DeepSeek Harness Web UI 中的真实工具结果卡片](docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 内存解析 · 默认只读
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 内存解析 · 默认只读
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**5,844**（2026-10-31 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-10-31:2026-12-21/dsh-policy-ledger)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
+
+
+### 装完后第一句试试
+
+> 帮我用自带样例做一次安装体检：这个包有什么能力、风险几级、装失败的那行日志是什么原因？
 
 ## 简介
 
@@ -45,6 +50,11 @@ node samples/quickstart/run.mjs
 ```text
 帮我用自带样例做一次安装体检：这个包有什么能力、风险几级、装失败的那行日志是什么原因？
 ```
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -96,7 +106,7 @@ node samples/quickstart/run.mjs
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
 - **运行时依赖**：`fflate`、`zod`
 
