@@ -92,8 +92,8 @@ export function newId(prefix: string): string {
 
 export async function writeBundle(baseDir: string, name: string, bytes: Buffer): Promise<string> {
   const dir = path.join(baseDir, 'bundles')
-  await mkdir(dir, { recursive: true })
+  await mkdir(dir, { recursive: true, mode: 0o700 })
   const filePath = path.join(dir, name)
-  await writeFile(filePath, bytes)
+  await writeFile(filePath, bytes, { mode: 0o600 })
   return filePath
 }

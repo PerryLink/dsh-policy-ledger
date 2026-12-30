@@ -9,7 +9,7 @@
 ![dsh-policy-ledger 在 DeepSeek Harness Web UI 中的真实工具结果卡片](docs/assets/dsh-policy-ledger-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · 内存解析 · 默认只读
+DSH `>=0.4.0-rc.1 <0.5.0-0`（兼容 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · 内存解析 · 默认只读
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -106,8 +106,8 @@ node samples/quickstart/run.mjs
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`（兼容 `0.4.1-alpha.1` PTC 默认模式）
+- **Node.js**：`^24.22.3 || >=26.13.1`
 - **运行时依赖**：`fflate`、`zod`
 
 ## 扩展与进阶
@@ -140,3 +140,4 @@ pnpm run check
 本项目基于 [Apache-2.0](LICENSE) 许可证开源。
 
 <!-- automd:footer -->
+<!-- /automd:footer -->

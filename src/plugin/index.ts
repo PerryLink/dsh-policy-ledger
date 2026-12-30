@@ -11,9 +11,10 @@ export const inject = ['tools', 'storageDomain']
 export async function apply(ctx: Context): Promise<void> {
   const baseDir = process.env.DSH_TRUST_HOME ?? path.join(process.env.DSH_HOME ?? process.cwd(), 'storages', 'dsh-policy-ledger')
   const roots = (process.env.DSH_TRUST_INPUT_ROOTS ?? process.cwd()).split(path.delimiter).map((entry) => entry.trim()).filter(Boolean)
-  const fiber = (ctx as { fiber?: { uid?: number | null; signal?: AbortSignal } }).fiber
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; uid?: number | null; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted || fiber?.uid === null) return
   const { snapshots, incidents } = await openTrustTables(ctx)
-  if (fiber?.signal?.aborted || fiber?.uid === null) return
+  if (fiber?.isDisposed || fiber?.signal?.aborted || fiber?.uid === null) return
   const registerTools = () => {
     const disposers = createTools({ snapshots, incidents, baseDir, inputRoots: roots }).map((tool) => ctx.tools.register(tool))
     return () => {

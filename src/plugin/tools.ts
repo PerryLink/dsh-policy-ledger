@@ -140,7 +140,7 @@ function summary(snapshot: SnapshotRecord, existing: boolean) {
 export function createTools(deps: ToolDeps) {
   const snapshot = defineTool({
     name: 'trust_capability_snapshot',
-    description: 'Extract declared capabilities and a fail-closed R0–R3 risk from a local npm package tarball (.tgz): tools, bundle/client/bin/skill, build scripts, outbound hosts and credential references. Read-only local extraction.',
+    description: 'Extract declared capabilities and a fail-closed R0–R3 risk from a local npm package tarball (.tgz): tools, bundle/client/bin/skill, build scripts, outbound hosts and credential references.',
     parameters: {
       tarball_path: { type: 'string', required: true, description: 'Local .tgz under the configured input roots' },
       spec: { type: 'string', description: 'Optional display spec (e.g. name@version)' },
@@ -182,6 +182,7 @@ export function createTools(deps: ToolDeps) {
       },
       render: (_args, value) => text(`diff ${value.from} -> ${value.to}: +${value.added_caps.length} -${value.removed_caps.length} risk ${value.risk_from}->${value.risk_to}`),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const from = deps.snapshots.get(args.from_snapshot_id)
       const to = deps.snapshots.get(args.to_snapshot_id)
@@ -210,6 +211,7 @@ export function createTools(deps: ToolDeps) {
       },
       render: (_args, value) => text(`assert ${value.snapshot_id}: ${value.ok ? 'ok' : 'mismatch'} (${value.rows.length} rows)`),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const record = deps.snapshots.get(args.snapshot_id)
       if (!record) throw new TrustError('E_TRUST_SNAPSHOT_NOT_FOUND', `unknown snapshot: ${args.snapshot_id}`)
@@ -307,6 +309,7 @@ export function createTools(deps: ToolDeps) {
       },
       render: (_args, value) => text(`probe disk=${value.disk_free_bytes} perm=${value.perm} node=${value.node}`),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       let diskFree = 0
       try { const fs = await statfs(deps.baseDir); diskFree = Number(fs.bavail) * Number(fs.bsize) } catch { diskFree = 0 }
@@ -384,6 +387,7 @@ export function createTools(deps: ToolDeps) {
       cred_refs: { type: 'array', items: { type: 'string' } },
     },
     output: { schema: { type: 'object', additionalProperties: false, properties: { risk: { type: 'string', required: true }, score: { type: 'number', required: true }, capped: { type: 'boolean', required: true }, factors: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: { factor: { type: 'string', required: true }, points: { type: 'number', required: true } } } } } }, render: (_a, v) => text(`risk ${v.risk} score ${v.score}`) },
+    isConcurrencySafe: () => true,
     async execute(args) { return riskBreakdown(args.caps as Capability[], args.hosts ?? [], args.build_scripts ?? [], args.cred_refs ?? []) },
   })
   const riskMatrixTool = defineTool({
@@ -391,6 +395,7 @@ export function createTools(deps: ToolDeps) {
     description: 'Fleet-level risk view over named snapshots: counts per R0-R3, the highest level and the R2/R3 names to review. Read-only.',
     parameters: { rows: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: { name: { type: 'string', required: true }, risk: { type: 'string', required: true } } } } },
     output: { schema: { type: 'object', additionalProperties: false, properties: { total: { type: 'number', required: true }, highest: { type: 'string' }, attention: { type: 'array', required: true, items: { type: 'string' } }, by_risk: { type: 'json', required: true } } }, render: (_a, v) => text(`risk matrix ${v.total} rows, highest ${v.highest ?? 'n/a'}`) },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const m = riskMatrix(args.rows as any)
       return {
